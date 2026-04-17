@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>You Matter .Co — Mental Health Support</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700&family=Quicksand:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;1,400&display=swap"
+        rel="stylesheet" />
+    <!-- Google Maps -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&libraries=places" async
+        defer></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+
+    <!-- ============================================================
+     NAVBAR
+============================================================ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <span class="brand-icon">🌊</span>
+            <span class="brand-text">You Matter <em>.Co</em></span>
+        </div>
+
+        <div class="nav-search">
+            <div class="search-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="globalSearch" placeholder="Search topics, conditions, resources…"
+                    autocomplete="off" />
+                <div class="search-dropdown" id="searchDropdown"></div>
+            </div>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#conditions">Conditions</a></li>
+            <li><a href="#features">Support</a></li>
+            <li><a href="#testimonials">Stories</a></li>
+            <li><a href="#learn">Learn</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button class="anon-toggle" id="anonToggle" title="Toggle anonymous mode">
+            <i class="fas fa-user-secret"></i>
+            <span>Anonymous</span>
+        </button>
+
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#home" onclick="closeMobile()">Home</a></li>
+            <li><a href="#conditions" onclick="closeMobile()">Conditions</a></li>
+            <li><a href="#features" onclick="closeMobile()">Support</a></li>
+            <li><a href="#testimonials" onclick="closeMobile()">Stories</a></li>
+            <li><a href="#learn" onclick="closeMobile()">Learn</a></li>
+            <li><a href="#contact" onclick="closeMobile()">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Anonymous Mode Banner -->
+    <div class="anon-banner hidden" id="anonBanner">
+        <i class="fas fa-shield-alt"></i>
+        Anonymous mode is ON — your identity is protected on this session.
+    </div>
+
+    <!-- ============================================================
+     HERO
+============================================================ -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-tagline">Uko muhimu. — You are not alone.</p>
+            <h1 class="hero-title">Your Mind Deserves <br /><span>Gentle Care</span></h1>
+            <p class="hero-sub">
+                <span class="swahili-phrase">Kila safari huanza na hatua moja</span>- Every journey begins with a
+                single step.<br />
+                A safe, compassionate space built for every Kenyan carrying something heavy.
+                We believe healing begins the moment you decide to reach out, and you already have.
+            </p>
+            <div class="hero-cta">
+                <a href="#features" class="btn btn-primary">Find Support Now</a>
+                <a href="#learn" class="btn btn-outline">Learn More</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><span>1 in 4</span>
+                    <p>people experience a mental health condition in their lifetime. You are far from alone.</p>
+                </div>
+                <div class="stat"><span>24 / 7</span>
+                    <p>support is available through this platform, every moment of every day.</p>
+                </div>
+                <div class="stat"><span>100%</span>
+                    <p>judgement free. Always. No matter your story, your background, or your struggle.</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-hint">
+            <span>Scroll to explore</span>
+            <i class="fas fa-chevron-down bounce"></i>
+        </div>
+    </section>
+
+    <!-- ============================================================
+     MISSION
+============================================================ -->
+    <section class="mission" id="mission">
+        <div class="container">
+            <div class="mission-inner">
+                <div class="mission-text">
+                    <span class="section-label">Our Mission</span>
+                    <h2>Turning Courage Into Connection</h2>
+                    <p>
+                        At <strong>You Matter .Co</strong>, we exist to dismantle the silence around mental health.
+                        We know that asking for help takes extraordinary bravery — and we are here to meet that
+                        bravery with warmth, resources, and real human connection.
+                    </p>
+                    <p>
+                        Whether you are struggling today or simply want to understand yourself better,
+                        our platform walks beside you — not ahead of you — at your own pace.
+                    </p>
+                    <blockquote>
+                        "The wound is the place where the Light enters you."<cite>Rumi</cite>
+                    </blockquote>
+                </div>
+                <div class="mission-visual">
+                    <div class="mission-card">
+                        <i class="fas fa-heart-pulse"></i>
+                        <h4>Evidence-Based</h4>
+                        <p>Resources grounded in clinical research and lived experience.</p>
+                    </div>
+                    <div class="mission-card">
+                        <i class="fas fa-lock"></i>
+                        <h4>Private & Safe</h4>
+                        <p>Your data, your story — protected with full anonymity options.</p>
+                    </div>
+                    <div class="mission-card">
+                        <i class="fas fa-hands-holding-heart"></i>
+                        <h4>Human-Centred</h4>
+                        <p>Every feature designed with compassion at its core.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+     CONDITIONS
+============================================================ -->
+    <section class="conditions" id="conditions">
+        <div class="container">
+            <span class="section-label">Understanding Mental Health</span>
+            <h2 class="section-title">You Are Not Your Diagnosis</h2>
+            <p class="section-sub">
+                Each condition is unique, complex, and deeply human. Click any card to learn more and find tailored
+                support.
+            </p>
+            <div class="conditions-grid">
+
+                <div class="condition-card" data-condition="depression" onclick="openCondition('depression')">
+                    <div class="ccard-icon">🌧️</div>
+                    <h3>Depression</h3>
+                    <p>More than sadness — a weight that colours everything grey. You deserve light again.</p>
+                    <span class="ccard-tag">Learn & Find Help →</span>
+                </div>
+
+                <div class="condition-card" data-condition="suicide" onclick="openCondition('suicide')">
+                    <div class="ccard-icon">🕊️</div>
+                    <h3>Suicidal Thoughts & Self-Harm</h3>
+                    <p>If you are here, part of you is still fighting. That part matters immensely.</p>
+                    <span class="ccard-tag urgent">Urgent Help Available →</span>
+                </div>
+
+                <div class="condition-card" data-condition="bpd" onclick="openCondition('bpd')">
+                    <div class="ccard-icon">🌊</div>
+                    <h3>BPD</h3>
+                    <p>Borderline Personality Disorder brings intense emotions — and intense strength.</p>
+                    <span class="ccard-tag">Learn & Find Help →</span>
+                </div>
+
+                <div class="condition-card" data-condition="adhd" onclick="openCondition('adhd')">
+                    <div class="ccard-icon">⚡</div>
+                    <h3>ADHD</h3>
+                    <p>A different rhythm, not a broken one. Your mind is wired for brilliance.</p>
+                    <span class="ccard-tag">Learn & Find Help →</span>
+                </div>
+
+                <div class="condition-card" data-condition="anxiety" onclick="openCondition('anxiety')">
+                    <div class="ccard-icon">🌀</div>
+                    <h3>Anxiety</h3>
+                    <p>Living with constant worry is exhausting. Calm is possible — and it is for you too.</p>
+                    <span class="ccard-tag">Learn & Find Help →</span>
+                </div>
+
+                <div class="condition-card" data-condition="addiction" onclick="openCondition('addiction')">
+                    <div class="ccard-icon">🔗</div>
+                    <h3>Addiction</h3>
+                    <p>Recovery is not linear, and every step forward — however small — counts.</p>
+                    <span class="ccard-tag">Learn & Find Help →</span>
+                </div>
+
+                <div class="condition-card" data-condition="eating" onclick="openCondition('eating')">
+                    <div class="ccard-icon">🌸</div>
+                    <h3>Eating Disorders</h3>
+                    <p>Your worth is not measured by a number. Nourishment — in every sense — is your right.</p>
+                    <span class="ccard-tag">Learn & Find Help →</span>
+                </div>
+
+                <div class="condition-card" data-condition="stress" onclick="openCondition('stress')">
+                    <div class="ccard-icon">🌿</div>
+                    <h3>Stress & Burnout</h3>
+                    <p>Rest is not a reward. Your peace matters as much as your productivity.</p>
+                    <span class="ccard-tag">Learn & Find Help →</span>
+                </div>
+
+                <div class="condition-card" data-condition="postpartum" onclick="openCondition('postpartum')">
+                    <div class="ccard-icon">🤱</div>
+                    <h3>Postpartum Depression</h3>
+                    <p>Becoming a mother is beautiful and overwhelming. You are allowed to struggle and still love your
+                        baby deeply.</p>
+                    <span class="ccard-tag">Learn & Find Help →</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+     INVISIBLE ILLNESS AWARENESS BANNER
+    ============================================================ -->
+    <section class="awareness-banner" id="awareness">
+        <div class="container">
+
+            <div class="awareness-header">
+                <span class="section-label">Mental Health Is For Everyone</span>
+                <h2>Mental Illness Can Be Invisible.
+                    <span>Care Before It Is Too Late.</span>
+                </h2>
+                <p>Haionyekani kama machozi tu au hospitali. Sometimes it looks like a laughing mtoto, a busy
+                    professional, a new mama, or a smiling mzee. <em>Mind issues hazina uso moja</em> — they can hide
+                    in anyone. These are the faces that matter. <strong>Your face matters.</strong></p>
+            </div>
+
+            <div class="awareness-people-grid">
+            </div>
+
+            <div class="awareness-cta">
+                <p class="awareness-message">If any of these faces remind you of yourself or someone you love, please
+                    know: <strong>help is here, it is close, and it works.</strong></p>
+                <a href="#features" class="btn btn-primary">Find Support Today</a>
+                <a href="#conditions" class="btn btn-outline">Explore Conditions</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Condition Modal -->
+    <div class="modal-overlay" id="conditionModal" onclick="closeCondition(event)">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeConditionBtn()"><i class="fas fa-times"></i></button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+     FEATURES / SUPPORT TOOLS
+============================================================ -->
+    <section class="features" id="features">
+        <div class="container">
+            <span class="section-label">Your Support Toolkit</span>
+            <h2 class="section-title">Everything You Need, In One Place</h2>
+
+            <!-- TABS -->
+            <div class="feature-tabs">
+                <button class="ftab active" onclick="switchTab('mood')"><i class="fas fa-face-smile"></i> Mood
+                    Check-In</button>
+                <button class="ftab" onclick="switchTab('journal')"><i class="fas fa-book-open"></i> Safe
+                    Journal</button>
+                <button class="ftab" onclick="switchTab('map')"><i class="fas fa-location-dot"></i> Nearby Help</button>
+                <button class="ftab" onclick="switchTab('emergency')"><i class="fas fa-phone-volume"></i>
+                    Emergency</button>
+                <button class="ftab" onclick="switchTab('hospital')"><i class="fas fa-hospital"></i> Hospitals</button>
+            </div>
+
+            <!-- MOOD CHECK-IN -->
+            <div class="feature-panel active" id="tab-mood">
+                <div class="panel-inner">
+                    <div class="panel-text">
+                        <h3>Daily Mood Check-In</h3>
+                        <p>Taking a moment each day to notice how you feel is one of the most powerful things you can do
+                            for your mental health. There are no wrong answers here.</p>
+                        <div class="mood-tracker">
+                            <p class="mood-question">How are you feeling right now?</p>
+                            <div class="mood-emojis">
+                                <button class="mood-btn" data-mood="5" data-label="Great"
+                                    onclick="selectMood(this)">😄<span>Great</span></button>
+                                <button class="mood-btn" data-mood="4" data-label="Good"
+                                    onclick="selectMood(this)">🙂<span>Good</span></button>
+                                <button class="mood-btn" data-mood="3" data-label="Okay"
+                                    onclick="selectMood(this)">😐<span>Okay</span></button>
+                                <button class="mood-btn" data-mood="2" data-label="Low"
+                                    onclick="selectMood(this)">😔<span>Low</span></button>
+                                <button class="mood-btn" data-mood="1" data-label="Struggling"
+                                    onclick="selectMood(this)">😞<span>Struggling</span></button>
+                            </div>
+                            <div class="mood-note-area hidden" id="moodNoteArea">
+                                <textarea id="moodNote"
+                                    placeholder="Would you like to share a little about why? (optional — completely private)"></textarea>
+                                <button class="btn btn-primary" onclick="saveMood()">Save Today's Check-In</button>
+                            </div>
+                            <div class="mood-history" id="moodHistory"></div>
+                            <div class="mood-response hidden" id="moodResponse"></div>
+                        </div>
+                    </div>
+                    <div class="panel-visual mood-visual">
+                        <canvas id="moodChart" width="320" height="200"></canvas>
+                        <p class="chart-label">Your mood over the last 7 days</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JOURNAL -->
+            <div class="feature-panel" id="tab-journal">
+                <div class="panel-inner">
+                    <div class="panel-text full-width">
+                        <h3>Safe Journal <span class="badge-anon"><i class="fas fa-shield-alt"></i> Private</span></h3>
+                        <p>Write freely. This is your space. Our smart risk detection will watch over your words — if it
+                            notices concerning language, your emergency contacts will be gently notified.</p>
+                        <div class="risk-keywords-info">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Alert keywords monitored: <em>suicidal, end my life, can't go on, hurt myself, no
+                                    reason to live, disappear, overdose, self-harm, hopeless, worthless, give up</em>
+                                and related phrases.</span>
+                        </div>
+                        <div class="journal-area">
+                            <div class="journal-toolbar">
+                                <input type="text" id="journalTitle" placeholder="Entry title (optional)" />
+                                <span class="journal-date" id="journalDate"></span>
+                            </div>
+                            <textarea id="journalEntry" rows="10"
+                                placeholder="Dear journal… write anything on your mind. This is a judgement-free zone."
+                                oninput="analyseJournal(this.value)"></textarea>
+                            <div class="risk-alert hidden" id="riskAlert">
+                                <i class="fas fa-triangle-exclamation"></i>
+                                <div>
+                                    <strong>We noticed something.</strong>
+                                    <p>Your words suggest you might be going through something very difficult right now.
+                                        Your emergency contacts have been notified. You are not alone — please reach out
+                                        below.</p>
+                                    <button class="btn btn-urgent"
+                                        onclick="document.getElementById('tab-emergency').scrollIntoView()">View
+                                        Emergency Contacts</button>
+                                </div>
+                            </div>
+                            <div class="journal-actions">
+                                <button class="btn btn-primary" onclick="saveJournal()"><i class="fas fa-save"></i> Save
+                                    Entry</button>
+                                <button class="btn btn-ghost" onclick="clearJournal()"><i class="fas fa-trash"></i>
+                                    Clear</button>
+                            </div>
+                        </div>
+                        <div class="journal-entries" id="journalEntries"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NEARBY HELP / MAP -->
+            <div class="feature-panel" id="tab-map">
+                <div class="panel-inner column">
+                    <h3>Find Help Near You</h3>
+                    <p>You do not have to travel far for support. Enter your location or use GPS to discover mental
+                        health clinics, hospitals, and counselling centres close to you.</p>
+                    <div class="map-controls">
+                        <div class="map-search-bar">
+                            <input type="text" id="mapSearchInput" placeholder="Enter your city or address…" />
+                            <button class="btn btn-primary" onclick="searchLocation()"><i class="fas fa-search"></i>
+                                Search</button>
+                            <button class="btn btn-outline" onclick="useGPS()"><i class="fas fa-crosshairs"></i> Use My
+                                Location</button>
+                        </div>
+                        <div class="map-filters">
+                            <label><input type="checkbox" checked id="filter-hospital" onchange="filterMap()">
+                                Hospitals</label>
+                            <label><input type="checkbox" checked id="filter-clinic" onchange="filterMap()">
+                                Clinics</label>
+                            <label><input type="checkbox" checked id="filter-counselling" onchange="filterMap()">
+                                Counselling</label>
+                        </div>
+                    </div>
+                    <div id="googleMap" class="map-container"></div>
+                    <div class="nearby-results" id="nearbyResults"></div>
+                </div>
+            </div>
+
+            <!-- EMERGENCY CONTACTS -->
+            <div class="feature-panel" id="tab-emergency">
+                <div class="panel-inner column">
+                    <h3>Emergency Contacts</h3>
+                    <p>Add people you trust. If our journal's risk detection triggers, they will receive a gentle,
+                        anonymous notification on your behalf.</p>
+                    <div class="emergency-contacts-manager">
+                        <div class="add-contact-form">
+                            <input type="text" id="ecName" placeholder="Full name" />
+                            <input type="tel" id="ecPhone" placeholder="Phone number" />
+                            <input type="email" id="ecEmail" placeholder="Email address" />
+                            <select id="ecRelation">
+                                <option value="">Relationship</option>
+                                <option>Family</option>
+                                <option>Friend</option>
+                                <option>Therapist</option>
+                                <option>Partner</option>
+                                <option>Other</option>
+                            </select>
+                            <button class="btn btn-primary" onclick="addEmergencyContact()"><i class="fas fa-plus"></i>
+                                Add Contact</button>
+                        </div>
+                        <div class="contacts-list" id="contactsList"></div>
+                    </div>
+
+                    <div class="hotlines">
+                        <h4>Nambari za Msaada <span
+                                style="font-size:.8rem;font-weight:400;color:rgba(255,255,255,.7)">Kenya Crisis Lines •
+                                Always available • Daima tupo</span></h4>
+                        <div class="hotlines-grid" id="hotlinesGrid">
+                            <!-- Populated dynamically from emergency-services.js -->
+                            <div class="hotline-loading"><i class="fas fa-spinner fa-spin"></i> Loading helplines…</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOSPITAL CONNECTIONS -->
+            <div class="feature-panel" id="tab-hospital">
+                <div class="panel-inner column">
+                    <h3>Direct Hospital Connections</h3>
+                    <p>Showing verified mental health hospitals in Kenya. Use <strong>Find Near Me</strong> to pull live
+                        results from Google Places based on your location.</p>
+                    <div class="hospital-toolbar">
+                        <div class="hospital-search">
+                            <input type="text" id="hospSearch" placeholder="Search by city or hospital name…"
+                                oninput="filterHospitals(this.value)" />
+                        </div>
+                        <button class="btn btn-primary hc-live-btn" onclick="loadLiveHospitals()" id="liveHospBtn">
+                            <i class="fas fa-location-crosshairs"></i> Find Near Me
+                        </button>
+                    </div>
+                    <div class="hc-source-label" id="hcSourceLabel">Showing verified list</div>
+                    <div class="hospital-grid" id="hospitalGrid"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================================
+     TESTIMONIALS
+============================================================ -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <span class="section-label">Real Stories</span>
+            <h2 class="section-title">Voices of Courage</h2>
+            <p class="section-sub">These are real journeys shared with permission. Names changed for privacy.</p>
+            <div class="testimonials-carousel">
+                <button class="carousel-btn prev" onclick="slideTestimonial(-1)"><i
+                        class="fas fa-chevron-left"></i></button>
+                <div class="testimonials-track" id="testimonialTrack">
+
+                    <div class="testimonial-card active">
+                        <div class="t-quote">"</div>
+                        <p><em class="t-swahili">"Nilifikiria kuomba msaada ni udhaifu."</em> I thought asking for help
+                            was weakness — that's what I was raised to believe. For months I used the mood tracker
+                            alone, in silence. Then I saw my chart: 90 days of lows, one after another. That gave me the
+                            courage to call Befrienders Kenya. <em class="t-swahili">Simu ile ilibadilisha maisha
+                                yangu.</em> That one call changed everything.</p>
+                        <div class="t-author">
+                            <div class="t-avatar">A</div>
+                            <div><strong>Amina, 26</strong><span>Nairobi — Anxiety & Depression Recovery</span></div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="t-quote">"</div>
+                        <p>I wrote in the journal one night when I was at my lowest — things I'd never say out loud. The
+                            next morning my cousin called me, frantic. The app had gently notified him. I was
+                            embarrassed, then grateful. That conversation saved my life. <em class="t-swahili">Bado niko
+                                hapa, mwaka mmoja baadaye.</em> I am still here, one year later.</p>
+                        <div class="t-author">
+                            <div class="t-avatar">K</div>
+                            <div><strong>Kevin, 29</strong><span>Kisumu — Suicide Crisis Survivor</span></div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="t-quote">"</div>
+                        <p>In Kenya we don't talk about BPD. People called me <em class="t-swahili">"mgumu"</em> —
+                            difficult. I spent years being told I was too intense. This site explained my condition
+                            without shame or judgment. I found a DBT therapist through the nearby map, 3km from my house
+                            in Westlands. <em class="t-swahili">Ninapona polepole, na hiyo inatosha.</em> I am healing
+                            slowly, and that is enough.</p>
+                        <div class="t-author">
+                            <div class="t-avatar">M</div>
+                            <div><strong>Mercy, 32</strong><span>Nairobi — BPD Recovery Journey</span></div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="t-quote">"</div>
+                        <p>My family thought I was just "picky" about food — <em class="t-swahili">"ana mambo"</em>
+                            they'd say. Reading about eating disorders on this site, I finally had words for the pain I
+                            had been carrying since Form Two. The hospital finder connected me to Aga Khan's nutrition
+                            team. <em class="t-swahili">Mwili wangu unahitaji upole, si adhabu.</em> My body needs
+                            gentleness, not punishment. I'm learning that.</p>
+                        <div class="t-author">
+                            <div class="t-avatar">L</div>
+                            <div><strong>Lilian, 20</strong><span>Mombasa — Eating Disorder Recovery</span></div>
+                        </div>
+                    </div>
+
+                </div>
+                <button class="carousel-btn next" onclick="slideTestimonial(1)"><i
+                        class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+     LEARN MORE
+============================================================ -->
+    <section class="learn" id="learn">
+        <div class="container">
+            <span class="section-label">Education & Empowerment</span>
+            <h2 class="section-title">Knowledge Is Kindness</h2>
+
+            <div class="congrats-banner">
+                <div class="congrats-inner">
+                    <span class="congrats-icon">🎉</span>
+                    <div>
+                        <h3>You showed up. That is everything.</h3>
+                        <p>Reaching out — even just by reading this page — is the first, most important step toward
+                            healing. You should be genuinely proud of yourself. It takes more courage than most people
+                            will ever know.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="learn-grid">
+                <div class="learn-card">
+                    <div class="learn-icon"><i class="fas fa-microphone-lines"></i></div>
+                    <h4>Why Speaking Up Matters</h4>
+                    <p>Silence can feel safe, but it is also isolating. When you name what you are going through, you
+                        take back power. Talking — to a friend, a therapist, or even a journal — begins to untangle the
+                        weight.</p>
+                    <details>
+                        <summary>Read more</summary>
+                        <p>Research consistently shows that verbalising distress activates the prefrontal cortex —
+                            calming the brain's threat response. Sharing your story is literally neurologically healing.
+                            You are not weak for struggling; you are human.</p>
+                    </details>
+                </div>
+
+                <div class="learn-card">
+                    <div class="learn-icon"><i class="fas fa-brain"></i></div>
+                    <h4>Understanding Mental Illness</h4>
+                    <p>Mental illness is not a character flaw or a choice. It is a health condition — as real as
+                        diabetes or a broken bone — that deserves the same compassion and medical attention.</p>
+                    <details>
+                        <summary>Read more</summary>
+                        <p>The World Health Organisation estimates that 1 in 4 people will experience a mental health
+                            condition at some point in their lives. Stigma remains the greatest barrier to treatment —
+                            and education is the most powerful antidote.</p>
+                    </details>
+                </div>
+
+                <div class="learn-card">
+                    <div class="learn-icon"><i class="fas fa-seedling"></i></div>
+                    <h4>Recovery Is Real</h4>
+                    <p>Recovery does not always look like a cure. Sometimes it looks like a Tuesday where you manage to
+                        get up, and that is extraordinary. Progress is not linear — and every step counts.</p>
+                    <details>
+                        <summary>Read more</summary>
+                        <p>Studies show that with proper support — therapy, community, self-care strategies — the
+                            majority of people with mental health conditions improve significantly. Recovery is not
+                            about perfection; it is about building a life that feels worth living.</p>
+                    </details>
+                </div>
+
+                <div class="learn-card">
+                    <div class="learn-icon"><i class="fas fa-hands-holding-child"></i></div>
+                    <h4>How to Support Someone</h4>
+                    <p>If someone you love is struggling, your presence is more powerful than your words. You do not
+                        need to have all the answers — you just need to show up.</p>
+                    <details>
+                        <summary>Read more</summary>
+                        <p>Avoid phrases like "just cheer up" or "others have it worse." Instead, try: "I'm here. I'm
+                            not going anywhere." Listen without fixing. Encourage professional help gently. Your
+                            patience is medicine.</p>
+                    </details>
+                </div>
+
+                <div class="learn-card">
+                    <div class="learn-icon"><i class="fas fa-moon"></i></div>
+                    <h4>Self-Care Is Not Selfish</h4>
+                    <p>Rest, boundaries, gentle movement, nourishment — these are not luxuries. They are the foundation
+                        of mental wellness. Prioritising yourself is how you stay capable of caring for others.</p>
+                    <details>
+                        <summary>Read more</summary>
+                        <p>The airline safety analogy is real: put on your own oxygen mask first. Regular sleep, minimal
+                            alcohol, connection with nature, and creative expression have all been clinically proven to
+                            reduce symptoms of depression and anxiety.</p>
+                    </details>
+                </div>
+
+                <div class="learn-card">
+                    <div class="learn-icon"><i class="fas fa-star"></i></div>
+                    <h4>Celebrating Your Courage</h4>
+                    <p>Every single person who has ever sought help for their mental health is braver than they know.
+                        Including you. Right now. Reading this page is an act of self-love.</p>
+                    <details>
+                        <summary>Read more</summary>
+                        <p>It takes immense strength to admit vulnerability in a world that often values
+                            invulnerability. The decision to seek help — even just googling a resource — is a profound
+                            act of self-preservation. We see you. We honour you. Keep going.</p>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Breathing Exercise -->
+            <div class="breathing-tool">
+                <h3>Take a Moment — Guided Breathing</h3>
+                <p>Whenever you feel overwhelmed, this simple exercise can reset your nervous system in under two
+                    minutes.</p>
+                <div class="breath-circle" id="breathCircle">
+                    <span id="breathText">Press to begin</span>
+                </div>
+                <button class="btn btn-outline" id="breathBtn" onclick="toggleBreathing()">Start</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+     CONTACT / FOOTER
+============================================================ -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <span class="section-label">Reach Out</span>
+            <h2 class="section-title">We Are Always Here</h2>
+            <div class="contact-grid">
+                <div class="contact-form-wrap">
+                    <form id="contactForm" onsubmit="submitContact(event)">
+                        <div class="form-group">
+                            <label>Name <span class="optional">(or leave blank to stay anonymous)</span></label>
+                            <input type="text" id="cName" placeholder="Your name or nickname" />
+                        </div>
+                        <div class="form-group">
+                            <label>Email <span class="optional">(optional)</span></label>
+                            <input type="email" id="cEmail" placeholder="your@email.com" />
+                        </div>
+                        <div class="form-group">
+                            <label>How can we help?</label>
+                            <textarea id="cMessage" rows="5" placeholder="Share what's on your mind…"
+                                required></textarea>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="cAnon" />
+                            <label for="cAnon">Send anonymously — do not include any personal details in the
+                                reply</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message <i
+                                class="fas fa-paper-plane"></i></button>
+                    </form>
+                    <div class="contact-success hidden" id="contactSuccess">
+                        <i class="fas fa-check-circle"></i>
+                        <p>Your message has been received. Someone from our team will respond with care. Thank you for
+                            trusting us.</p>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <div class="ci-card">
+                        <i class="fas fa-envelope"></i>
+                        <div><strong>Email Us</strong><span>youmatter@gmail.com</span></div>
+                    </div>
+                    <div class="ci-card urgent-card">
+                        <i class="fas fa-phone-volume"></i>
+                        <div><strong>Crisis Line</strong><span>988 (US) | 116 123 (UK) | 0800 567 567 (SA)</span></div>
+                    </div>
+                    <div class="ci-card">
+                        <i class="fas fa-comment-dots"></i>
+                        <div><strong>Live Chat</strong><span>Available 8am – 10pm daily</span></div>
+                    </div>
+                    <div class="ci-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <div><strong>Privacy Promise</strong><span>All communications are confidential and
+                                secure.</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="brand-icon">🌊</span>
+                <span class="brand-text">You Matter <em>.Co</em></span>
+                <p>A safe space built with love for every mind.</p>
+            </div>
+            <div class="footer-links">
+                <h5>Navigate</h5>
+                <a href="#home">Home</a>
+                <a href="#conditions">Conditions</a>
+                <a href="#features">Support Tools</a>
+                <a href="#testimonials">Stories</a>
+                <a href="#learn">Learn</a>
+            </div>
+            <div class="footer-links">
+                <h5>Resources</h5>
+                <a href="#features" onclick="switchTab('emergency')">Crisis Lines</a>
+                <a href="#features" onclick="switchTab('map')">Find a Therapist</a>
+                <a href="#features" onclick="switchTab('hospital')">Hospitals</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+            <div class="footer-promise">
+                <h5>Our Promise</h5>
+                <p>We will never sell your data. We will never judge you. We will always be here.</p>
+                <p class="footer-note">If you are in immediate danger, please call your local emergency services.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 You Matter .Co — Made with 💙 for every mind that matters.</p>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+     NOTIFICATION TOAST
+============================================================ -->
+    <div class="toast" id="toast"></div>
+
+    <!-- SCROLL TO TOP -->
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="emergency-services.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

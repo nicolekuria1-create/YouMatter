@@ -1,0 +1,8 @@
+# Secrets
+.emv
+.env
+.env.*
+*.env
+
+# Optional local key/config files
+config.local.js
